@@ -1,0 +1,2 @@
+# goblok
+mem preng
