@@ -1,0 +1,363 @@
+<!-- Copyright (c) 1945 saya pintar -->
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width,initial-scale=1">
+
+<title>Mukalu kek celek</title>
+
+<style>
+
+body{
+
+margin:0;
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:
+radial-gradient(circle at top,#ff0080,#120014);
+
+font-family:Arial;
+
+overflow:hidden;
+
+}
+
+.box{
+
+width:340px;
+
+padding:25px;
+
+border-radius:25px;
+
+background:rgba(255,255,255,.07);
+
+backdrop-filter:blur(12px);
+
+border:2px solid rgba(255,255,255,.15);
+
+box-shadow:
+
+0 0 20px #ff00aa,
+0 0 60px #ff00aa,
+0 0 120px rgba(255,0,170,.4);
+
+text-align:center;
+
+animation:glow 3s infinite alternate;
+
+}
+
+@keyframes glow{
+
+from{
+
+box-shadow:
+0 0 20px #ff00aa,
+0 0 50px #ff00aa;
+
+}
+
+to{
+
+box-shadow:
+0 0 40px #ff66cc,
+0 0 100px #ff66cc;
+
+}
+
+}
+
+h1{
+
+color:white;
+
+text-shadow:
+
+0 0 10px #fff,
+0 0 25px #ff66cc,
+0 0 50px #ff66cc;
+
+}
+
+.nama{
+
+font-size:28px;
+
+color:white;
+
+margin-top:20px;
+
+text-shadow:
+
+0 0 10px cyan,
+0 0 25px cyan;
+
+}
+
+.isi{
+
+margin-top:15px;
+
+color:white;
+
+font-size:17px;
+
+line-height:1.6;
+
+}
+
+button{
+
+margin-top:25px;
+
+padding:14px 24px;
+
+border:none;
+
+border-radius:15px;
+
+background:#ff00aa;
+
+color:white;
+
+cursor:pointer;
+
+font-size:16px;
+
+box-shadow:
+0 0 20px #ff00aa;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+}
+
+video{
+
+display:none;
+
+width:100%;
+
+margin-top:20px;
+
+border-radius:15px;
+
+box-shadow:
+0 0 20px rgba(255,255,255,.3);
+
+}
+
+.heart{
+
+position:absolute;
+
+font-size:25px;
+
+animation:float 7s linear infinite;
+
+opacity:.4;
+
+}
+
+@keyframes float{
+
+from{
+
+transform:
+translateY(100vh);
+
+}
+
+to{
+
+transform:
+translateY(-120px);
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="heart" style="left:10%">💖</div>
+<div class="heart" style="left:30%">💕</div>
+<div class="heart" style="left:60%">💘</div>
+<div class="heart" style="left:80%">❤️</div>
+
+<div class="box">
+
+<h1>
+
+💌 SURAT GOBLOK
+
+</h1>
+
+<div
+class="nama"
+id="nama">
+
+</div>
+
+<div
+class="isi"
+id="isi">
+
+</div>
+
+<video
+id="mardiVideo"
+controls>
+
+</video>
+
+<button
+onclick="buatSurat()">
+
+Generate Surat
+
+</button>
+
+</div>
+
+<script>
+
+const VIDEO_URL=
+
+"https://videotourl.com/videos/1780381127483-00d8bf29-f41c-4aa4-ab34-3560e6f9f1ab.mp4"
+
+const nama=[
+
+"goblok",
+
+"ireng",
+
+"si tolol",
+
+"mardi goblok",
+
+"asu celek",
+
+"kirik ndasmu",
+
+"dontol ireng",
+
+"anjing hutan",
+
+"celeng alas",
+
+"celek"
+
+]
+
+const surat=[
+
+"Woi lu miskin goblok",
+
+"lu kayak anjing dah itu aja",
+
+"weh bewan sini",
+
+"mukalu kek anjing",
+
+"aku sayang kamu tapi boong"
+
+]
+
+function rand(x){
+
+return x[
+Math.floor(
+Math.random()*x.length
+)]
+
+}
+
+function buatSurat(){
+
+let namaRandom=
+
+rand(nama)
+
+document
+.getElementById(
+"nama"
+)
+.innerText=
+
+namaRandom
+
+document
+.getElementById(
+"isi"
+)
+.innerText=
+
+rand(surat)
+
+let video=
+
+document
+.getElementById(
+"mardiVideo"
+)
+
+if(
+namaRandom===
+"mardi goblok"
+){
+
+video.style.display=
+"block"
+
+video.src=
+VIDEO_URL
+
+video.load()
+
+video.play()
+.catch(()=>{})
+
+}else{
+
+video.pause()
+
+video.style.display=
+"none"
+
+video.removeAttribute(
+"src"
+)
+
+}
+
+}
+
+buatSurat()
+
+</script>
+
+</body>
+
+</html>
